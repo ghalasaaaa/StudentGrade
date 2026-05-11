@@ -1,35 +1,20 @@
 package studentgrade;
 
-import junit.framework.TestCase;
+import org.junit.Test;
+import static org.junit.Assert.*;
 
-/* JUnit 3.8.1 */
-public class StudentGradeTest extends TestCase {
-    
-    public StudentGradeTest(String testName) {
-        super(testName);
-    }
+public class StudentGradeTest {
 
-    public void testGetGrade95() {
-        System.out.println("getGrade 95");
-        int mark = 95;
-        String expResult = "A";
-        String result = StudentGrade.getGrade(mark);
-        assertEquals(expResult, result);
-    }
-
-    public void testGetGrade85() {
-        System.out.println("getGrade 85");
-        int mark = 85;
-        String expResult = "B";
-        String result = StudentGrade.getGrade(mark);
-        assertEquals(expResult, result);
+    @Test
+    public void testGetGrade() {
+        assertEquals("A", StudentGrade.getGrade(95));
+        assertEquals("B", StudentGrade.getGrade(85));
+        assertEquals("F", StudentGrade.getGrade(75));
     }
     
-    public void testGetGrade75() {
-        System.out.println("getGrade 85");
-        int mark = 75;
-        String expResult = "F";
-        String result = StudentGrade.getGrade(mark);
-        assertEquals(expResult, result);
+    @Test
+    public void testBoundaryValues() {
+        assertEquals("A", StudentGrade.getGrade(90));
+        assertEquals("B", StudentGrade.getGrade(80));
     }
 }
